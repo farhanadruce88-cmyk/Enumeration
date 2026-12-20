@@ -31,7 +31,7 @@ This report documents 13 enumeration challenges executed against a Metasploitabl
 ### Challenge 1 — NetBIOS Enumeration
 - **Command (Windows):** `nbtstat -a 192.168.220.132`
 - **Observation:** Returned NetBIOS names `METASPLOITABLE` (`<00>` workstation, `<03>` messenger, `<20>` file server) and `WORKGROUP` (`<00>`, `<1D>`, `<1E>`), with `MAC Address = 00-00-00-00-00-00`. (Note: `Node IpAddress` shown at the top is the local interface `192.168.220.131`.)
-- **Screenshot:** ![Challenge 1 NetBIOS](images/Screenshot%2026-12-19%001901.png)
+- **Screenshot:** ![Challenge 1 NetBIOS](<images/Screenshot 2026-12-19 001901.png>)
 
 ### Challenge 2 — Fast Nmap Scan
 - **Command (Windows):** `nmap -F 192.168.220.132`
