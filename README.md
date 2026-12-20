@@ -36,7 +36,7 @@ This report documents 13 enumeration challenges executed against a Metasploitabl
 ### Challenge 2 — Fast Nmap Scan
 - **Command (Windows):** `nmap -F 192.168.220.132`
 - **Observation:** Host is up (`0.0013s` latency) with 82 closed ports and 17 open TCP ports: `21/tcp` (ftp), `22/tcp` (ssh), `23/tcp` (telnet), `25/tcp` (smtp), `53/tcp` (domain), `80/tcp` (http), `111/tcp` (rpcbind), `139/tcp` (netbios-ssn), `445/tcp` (microsoft-ds), `513/tcp` (login), `514/tcp` (shell), `2049/tcp` (nfs), `2121/tcp` (ccproxy-ftp), `3306/tcp` (mysql), `5432/tcp` (postgresql), `5900/tcp` (vnc), `6000/tcp` (X11), and `8009/tcp` (ajp13).
-- **Screenshot:** ![Challenge 2 Fast Nmap Scan](images/Screenshot%2026-12-19%002005.png)
+- **Screenshot:** ![Challenge 2 Fast Nmap Scan](<images/Screenshot%2026-12-19%002005.png>)
 
 ### Challenge 3 — DNS Records
 - **Commands:** `dig ANY www.google.com` (Metasploitable shell) and `nslookup www.google.com` (Windows)
