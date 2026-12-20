@@ -81,7 +81,7 @@ This report documents 13 enumeration challenges executed against a Metasploitabl
 ### Challenge 11 — SMB NSE Enumeration
 - **Commands (Kali):** `nmap --script smb-os-discovery -p445 192.168.220.132` and `nmap --script smb-enum-users -p445 192.168.220.132`
 - **Observation:** `Unix (Samba 3.0.20-Debian)`, computer name `metasploitable`, domain `localdomain`, FQDN `metasploitable.localdomain`, plus RID-mapped local/system accounts.
-- **Screenshots:** ![Challenge 11 SMB Enum Users](<images/Screenshot 2026-12-20 225213.jpg>) ![Challenge 11 SMB OS Discovery](<images/Screenshot 2026-12-20 225151.png>)
+- **Screenshots:** ![Challenge 11 SMB Enum Users](<images/Screenshot 2026-12-20 225213.png>) ![Challenge 11 SMB OS Discovery](<images/Screenshot 2026-12-20 225151.png>)
 
 ### Challenge 12 — Enum4linux
 - **Command (Kali):** `enum4linux -a 192.168.220.132 | tee challenge12_enum4linux.txt`
