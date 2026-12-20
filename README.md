@@ -86,7 +86,7 @@ This report documents 13 enumeration challenges executed against a Metasploitabl
 ### Challenge 12 — Enum4linux
 - **Command (Kali):** `enum4linux -a 192.168.220.132 | tee challenge12_enum4linux.txt`
 - **Observation:** Null session allowed (`WORKGROUP`), shares `print$`, `tmp` (`oh noes!`, mapping/listing `OK`), `opt`, `IPC$`, `ADMIN$`; weak password policy; user/group dump including `Administrator`, `root`, `msfadmin`, `Domain Admins`, `Domain Users`.
-- **Screenshots:** ![Challenge 12 Enum4linux 1](<images/Screenshot 2026-12-20 225414>) ![Challenge 12 Enum4linux 2](<images/Screenshot 2026-12-20 225430.jpg>) ![Challenge 12 Enum4linux 3](<images/Screenshot 2026-12-20 225526.jpg>) ![Challenge 12 Enum4linux 4](<images/Screenshot 2026-12-20 225621.jpg>) ![Challenge 12 Enum4linux 5](<images/Screenshot 2026-12-20 225641.jpg>)
+- **Screenshots:** ![Challenge 12 Enum4linux 1](<images/Screenshot 2026-12-20 225414.png>) ![Challenge 12 Enum4linux 2](<images/Screenshot 2026-12-20 225430.png>) ![Challenge 12 Enum4linux 3](<images/Screenshot 2026-12-20 225526.png>) ![Challenge 12 Enum4linux 4](<images/Screenshot 2026-12-20 225621.png>) ![Challenge 12 Enum4linux 5](<images/Screenshot 2026-12-20 225641.png>)
 
 ### Challenge 13 — NFS Exports
 - **Command (Kali):** `showmount -e 192.168.220.132 | tee challenge13_nfs.txt`
