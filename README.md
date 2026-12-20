@@ -41,57 +41,57 @@ This report documents 13 enumeration challenges executed against a Metasploitabl
 ### Challenge 3 — DNS Records
 - **Commands:** `dig ANY www.google.com` (Metasploitable shell) and `nslookup www.google.com` (Windows)
 - **Observation:** `dig ANY www.google.com` using resolver `192.168.220.2` returned `status: NOTIMP` with 0 answers. `nslookup www.google.com` resolved via `192.168.220.2` to `142.251.153.119`, displaying `www.google.com.localdomain` due to search-suffix appending.
-- **Screenshots:** ![Challenge 3 dig ANY](images/Screenshot%2026-12-19%002447.png) ![Challenge 3 nslookup](images/Screenshot%2026-12-19%002514.png)
+- **Screenshots:** ![Challenge 3 dig ANY](<images/Screenshot 2026-12-19 002447.png>) ![Challenge 3 nslookup](<images/Screenshot 2026-12-19 002514.png>)
 
 ### Challenge 4 — SNMPwalk
 - **Commands (Kali):** `sudo nmap -sU -p 161 192.168.220.132` and `snmpwalk -v1 -c public 192.168.220.132`
 - **Observation:** Nmap reported `161/udp closed snmp`, and `snmpwalk` timed out with `No Response from 192.168.220.132`. (`sudo service snmpd status` was checked locally on Kali rather than on the target.)
-- **Screenshot:** ![Challenge 4 SNMPwalk](images/Screenshot%2026-12-20%223610.png)
+- **Screenshot:** ![Challenge 4 SNMPwalk](<images/Screenshot 2026-12-20 223610.png>)
 
 ### Challenge 5 — TTL OS Fingerprinting
 - **Command (Kali):** `ping -c 4 192.168.220.132`
 - **Observation:** All 4 ICMP echo replies returned `ttl=64` with `0%` packet loss (RTT `0.556–1.509 ms`), indicating a **Linux/Unix** host.
-- **Screenshot:** ![Challenge 5 TTL OS Fingerprinting](images/Screenshot%2026-12-20%224000.png)
+- **Screenshot:** ![Challenge 5 TTL OS Fingerprinting](<images/Screenshot 2026-12-20 224000.png>)
 
 ### Challenge 6 — Anonymous LDAP Query
 - **Command (Kali):** `ldapsearch -x -H ldap://192.168.220.132 -b "dc=example,dc=com" | tee challenge6_ldap.txt`
 - **Observation:** Returned `ldap_sasl_bind(SIMPLE): Can't contact LDAP server (-1)`. No LDAP directory service is reachable on TCP port 389.
-- **Screenshot:** ![Challenge 6 LDAP](images/Screenshot%2026-12-20%224135.png)
+- **Screenshot:** ![Challenge 6 LDAP](<images/Screenshot 2026-12-20 224135.png>)
 
 ### Challenge 7 — SMTP VRFY / EXPN
 - **Command (Kali):** `nc 192.168.220.132 25` followed by `VRFY root`, `EXPN admin`, and `QUIT`
 - **Observation:** Banner `220 metasploitable.localdomain ESMTP Postfix (Ubuntu)`; `VRFY root` returned `252 2.0.0 root`; `EXPN admin` returned `502 5.5.2 Error: command not recognized`; `QUIT` returned `221 2.0.0 Bye`.
-- **Screenshot:** ![Challenge 7 SMTP](images/Screenshot%2026-12-20%224344.png)
+- **Screenshot:** ![Challenge 7 SMTP](<images/Screenshot 2026-12-20 224344.png>)
 
 ### Challenge 8 — NTP Enumeration
 - **Command (Kali):** `ntpq -p 192.168.220.132`
 - **Observation:** Returned `***Socket error; probably ntpd is not running`.
-- **Screenshot:** ![Challenge 8 NTP](images/Screenshot%2026-12-20%224629.png)
+- **Screenshot:** ![Challenge 8 NTP](<images/Screenshot 2026-12-20 224629.png>)
 
 ### Challenge 9 — FTP Banner
 - **Command (Kali):** `nc 192.168.220.132 21`
 - **Observation:** Returned `220 (vsFTPd 2.3.4)`.
-- **Screenshot:** ![Challenge 9 FTP Banner](images/Screenshot%2026-12-20%224740.png)
+- **Screenshot:** ![Challenge 9 FTP Banner](<images/Screenshot 2026-12-20 224740.png>)
 
 ### Challenge 10 — Anonymous FTP Login
 - **Command (Kali):** `ftp 192.168.220.132` (`anonymous`, blank password, `ls`, `bye`)
 - **Observation:** Allowed unauthenticated login (`230 Login successful.`); `ls` succeeded (`226 Directory send OK.`) with no visible entries.
-- **Screenshot:** ![Challenge 10 Anonymous FTP](images/Screenshot%2026-12-20%224936.png)
+- **Screenshot:** ![Challenge 10 Anonymous FTP](<images/Screenshot 2026-12-20 224936.png>)
 
 ### Challenge 11 — SMB NSE Enumeration
 - **Commands (Kali):** `nmap --script smb-os-discovery -p445 192.168.220.132` and `nmap --script smb-enum-users -p445 192.168.220.132`
 - **Observation:** `Unix (Samba 3.0.20-Debian)`, computer name `metasploitable`, domain `localdomain`, FQDN `metasploitable.localdomain`, plus RID-mapped local/system accounts.
-- **Screenshots:** ![Challenge 11 SMB Enum Users](images/Screenshot%2026-12-20%225213.jpg) ![Challenge 11 SMB OS Discovery](images/Screenshot%2026-12-20%225151.png)
+- **Screenshots:** ![Challenge 11 SMB Enum Users](<images/Screenshot 2026-12-20 225213.jpg>) ![Challenge 11 SMB OS Discovery](<images/Screenshot 2026-12-20 225151.png>)
 
 ### Challenge 12 — Enum4linux
 - **Command (Kali):** `enum4linux -a 192.168.220.132 | tee challenge12_enum4linux.txt`
 - **Observation:** Null session allowed (`WORKGROUP`), shares `print$`, `tmp` (`oh noes!`, mapping/listing `OK`), `opt`, `IPC$`, `ADMIN$`; weak password policy; user/group dump including `Administrator`, `root`, `msfadmin`, `Domain Admins`, `Domain Users`.
-- **Screenshots:** ![Challenge 12 Enum4linux 1](images/Screenshot%2026-12-20%225414) ![Challenge 12 Enum4linux 2](images/Screenshot%2026-12-20%225430.jpg) ![Challenge 12 Enum4linux 3](images/Screenshot%2026-12-20%225526.jpg) ![Challenge 12 Enum4linux 4](images/Screenshot%2026-12-20%225621.jpg) ![Challenge 12 Enum4linux 5](images/Screenshot%2026-12-20%225641.jpg)
+- **Screenshots:** ![Challenge 12 Enum4linux 1](<images/Screenshot 2026-12-20 225414>) ![Challenge 12 Enum4linux 2](<images/Screenshot 2026-12-20 225430.jpg>) ![Challenge 12 Enum4linux 3](<images/Screenshot 2026-12-20 225526.jpg>) ![Challenge 12 Enum4linux 4](<images/Screenshot 2026-12-20 225621.jpg>) ![Challenge 12 Enum4linux 5](<images/Screenshot 2026-12-20 225641.jpg>)
 
 ### Challenge 13 — NFS Exports
 - **Command (Kali):** `showmount -e 192.168.220.132 | tee challenge13_nfs.txt`
 - **Observation:** Export list showed `/ *` (root filesystem exported to any host).
-- **Screenshot:** ![Challenge 13 NFS Exports](images/Screenshot%2026-12-20%225811.png)
+- **Screenshot:** ![Challenge 13 NFS Exports](<images/Screenshot 2026-12-20 225811.png>)
 
 ## Remediation Recommendations
 
